@@ -27,7 +27,7 @@ jobs:
       - run: flutter create . --project-name kaellplay --org com.kaellplay --platforms android
 
       - run: |
-          sed -i 's|<manifest|<uses-permission android:name="android.permission.INTERNET"/>\n<manifest|' android/app/src/main/AndroidManifest.xml
+          sed -i '/<manifest/a\    <uses-permission android:name="android.permission.INTERNET"/>' android/app/src/main/AndroidManifest.xml
           sed -i 's|android:label="kaellplay"|android:label="KaellPlay"|' android/app/src/main/AndroidManifest.xml
 
       - run: flutter pub get
