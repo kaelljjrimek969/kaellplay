@@ -17,8 +17,8 @@ jobs:
       - name: Ekstrak kaellplay.zip
         run: unzip kaellplay.zip -d .
 
-      - name: Cek isi folder
-        run: ls -R
+      - name: Generate folder android
+        run: flutter create . --project-name kaellplay --org com.kaellplay --platforms android
 
       - name: Setup Java
         uses: actions/setup-java@v4
