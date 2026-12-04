@@ -31,6 +31,11 @@ jobs:
       - name: Generate folder android
         run: flutter create . --project-name kaellplay --org com.kaellplay --platforms android
 
+      - name: Tambah izin internet ke AndroidManifest
+        run: |
+          sed -i 's|<manifest xmlns:android="http://schemas.android.com/apk/res/android">|<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET"/>|' android/app/src/main/AndroidManifest.xml
+          grep -q "INTERNET" android/app/src/main/AndroidManifest.xml && echo "Izin internet OK"
+
       - name: Install dependencies
         run: flutter pub get
 
