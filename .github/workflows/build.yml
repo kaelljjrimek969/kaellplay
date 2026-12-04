@@ -17,9 +17,6 @@ jobs:
       - name: Ekstrak kaellplay.zip
         run: unzip kaellplay.zip -d .
 
-      - name: Generate folder android
-        run: flutter create . --project-name kaellplay --org com.kaellplay --platforms android
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -30,6 +27,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+
+      - name: Generate folder android
+        run: flutter create . --project-name kaellplay --org com.kaellplay --platforms android
 
       - name: Install dependencies
         run: flutter pub get
